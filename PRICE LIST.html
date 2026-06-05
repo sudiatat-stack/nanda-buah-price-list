@@ -3,101 +3,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Price List Nanda Buah</title>
+
+<title>Nanda Buah Price List</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--primary:#2D6A4F;--primary2:#40916C;--accent:#FFB703;--bg:#FFF8F0;--text:#1D3557;}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:radial-gradient(circle at top right,#95D5B230 0%,transparent 25%),radial-gradient(circle at bottom left,#FFB70320 0%,transparent 25%),var(--bg);color:var(--text)}
-.header{background:linear-gradient(135deg,#2D6A4F,#40916C,#95D5B2);color:#fff;padding:70px 20px;text-align:center;border-radius:0 0 40px 40px;box-shadow:0 15px 40px rgba(0,0,0,.12)}
-.header h1{font-size:56px;font-weight:800}.header p{margin-top:10px}
-.container{max-width:1300px;margin:-25px auto 0;padding:20px}
-.info,.table-container{background:rgba(255,255,255,.85);backdrop-filter:blur(15px);box-shadow:0 15px 40px rgba(0,0,0,.08)}
-.info{padding:20px;border-radius:24px;margin-bottom:20px}
-.search-section{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:20px}
-.search-section input,.search-section select{padding:14px;border:none;border-radius:16px;background:#fff;box-shadow:0 5px 15px rgba(0,0,0,.08)}
-.search-section input{flex:1}
-.table-container{overflow:auto;border-radius:28px}
-table{width:100%;border-collapse:collapse}
-th{background:linear-gradient(135deg,#2D6A4F,#40916C);color:#fff;padding:16px}
-td{padding:16px;border-bottom:1px solid rgba(0,0,0,.05)}
-.buah-nama{font-size:18px;font-weight:700;color:#1B4332}
-.harga{font-size:18px;font-weight:700;color:#D97706}
-.status{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700}
-.ready{background:#D8F3DC;color:#1B4332}.po{background:#FFF3BF;color:#99582A}.empty{background:#FFE5E5;color:#C1121F}
-.wa-btn{display:inline-block;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:10px 18px;border-radius:12px;text-decoration:none}
-.footer{text-align:center;padding:40px;color:#666}
+
+:root{
+--primary:#2D6A4F;
+--secondary:#95D5B2;
+--accent:#FFB703;
+--bg:#FFF8F0;
+--text:#1D3557;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top right,#95D5B230 0%,transparent 25%),
+radial-gradient(circle at bottom left,#FFB70320 0%,transparent 25%),
+var(--bg);
+color:var(--text);
+min-height:100vh;
+}
+
+.header{
+background:linear-gradient(135deg,#2D6A4F,#40916C,#95D5B2);
+color:white;
+padding:70px 20px;
+text-align:center;
+border-radius:0 0 40px 40px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.header h1{
+font-size:52px;
+font-weight:800;
+}
+
+.header p{
+margin-top:10px;
+opacity:.95;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:30px;
+}
+
+.search-box{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.search-box input,
+.search-box select{
+padding:14px 18px;
+border:none;
+border-radius:15px;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+font-size:15px;
+}
+
+.search-box input{
+flex:1;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:25px;
+padding:22px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+}
+
+.no{
+font-size:12px;
+color:#888;
+margin-bottom:8px;
+}
+
+.nama{
+font-size:22px;
+font-weight:700;
+margin-bottom:12px;
+color:#1B4332;
+}
+
+.harga{
+font-size:28px;
+font-weight:800;
+color:#D97706;
+margin-bottom:15px;
+}
+
+.status{
+display:inline-block;
+padding:8px 14px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+margin-bottom:12px;
+}
+
+.ready{
+background:#D8F3DC;
+color:#1B4332;
+}
+
+.po{
+background:#FFF3BF;
+color:#99582A;
+}
+
+.kosong{
+background:#FFE5E5;
+color:#C1121F;
+}
+
+.keterangan{
+font-size:14px;
+color:#666;
+min-height:40px;
+margin-bottom:15px;
+}
+
+.btn{
+display:block;
+text-align:center;
+background:linear-gradient(135deg,#25D366,#128C7E);
+color:white;
+padding:12px;
+border-radius:14px;
+text-decoration:none;
+font-weight:600;
+}
+
+.footer{
+text-align:center;
+padding:40px;
+color:#777;
+}
+
+.loading{
+text-align:center;
+padding:40px;
+font-size:18px;
+}
+
 </style>
 </head>
 <body>
-<div class="header"><h1>PRICE LIST</h1><p>NANDA BUAH</p></div>
+
+<div class="header">
+<h1>NANDA BUAH</h1>
+<p>Price List Buah Terbaru</p>
+</div>
+
 <div class="container">
-<div class="info"><b>Update Harga:</b> 31 Mei 2026<br>Harga dapat berubah sewaktu-waktu sesuai kondisi pasar.</div>
-<div class="search-section">
-<input type="text" id="searchInput" placeholder="🔍 Cari buah...">
-<select id="statusFilter"><option value="">Semua Status</option><option>Ready</option><option>PO</option><option>Kosong</option></select>
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="🔍 Cari buah...">
+
+<select id="filter">
+<option value="">Semua Status</option>
+<option value="Ready">Ready</option>
+<option value="PO">PO</option>
+<option value="Kosong">Kosong</option>
+</select>
+
 </div>
-<div class="table-container">
-<table>
-<thead><tr><th>No</th><th>Nama Buah</th><th>Harga</th><th>Status</th><th>Keterangan</th><th>Pesan</th></tr></thead>
-<tbody id="tableBody"></tbody>
-</table>
+
+<div id="produk" class="grid">
+<div class="loading">Memuat data...</div>
 </div>
+
 </div>
-<div class="footer">© 2025 Nanda Buah</div>
+
+<div class="footer">
+© Nanda Buah
+</div>
+
 <script>
-const nomorWA="081237639059";
-const data=[
-[1,"Apel Fuji","Rp 5.800 / pcs","Ready","Harga per pcs"],
-[2,"Pear Century","Rp 23.000","Ready",""],
-[3,"Pear Golden","Rp 49.000","Ready",""],
-[4,"Pear Hijau","Rp 37.000","Ready",""],
-[5,"Pear Forella","-","Kosong","Hubungi admin untuk info stok"],
-[6,"Apel Manalagi","Rp 55.000","Ready",""],
-[7,"Jambu Kristal","-","Kosong","Hubungi admin untuk info stok"],
-[8,"Buah Naga Besar","-","Kosong","Hubungi admin untuk info stok"],
-[9,"Buah Naga Super","Rp 24.000","Ready",""],
-[10,"Buah Naga Kecil","-","Kosong","Hubungi admin untuk info stok"],
-[11,"Anggur Merah","Rp 74.000","Ready",""],
-[12,"Jeruk Siem","Rp 18.000","Ready",""],
-[13,"Jeruk Santang","-","Kosong","Hubungi admin untuk info stok"],
-[14,"Jeruk Wogan","Rp 45.000","Ready",""],
-[15,"Rambutan","-","Kosong","Hubungi admin untuk info stok"],
-[16,"Semangka Merah","Rp 13.000","Ready",""],
-[17,"Semangka Kuning","Rp 15.000","Ready",""],
-[18,"Lengkeng","-","Kosong","Hubungi admin untuk info stok"],
-[19,"Melon Kuning","Rp 16.000","Ready",""],
-[20,"Melon Putih","Rp 15.000","Ready",""],
-[21,"Mangga Arum Manis","-","Kosong","Hubungi admin untuk info stok"],
-[22,"Alpukat Aligator","-","Kosong","Hubungi admin untuk info stok"],
-[23,"Jambu Citra","-","Kosong","Hubungi admin untuk info stok"],
-[24,"Salak","-","Kosong","Hubungi admin untuk info stok"],
-[25,"Manggis","-","Kosong","Hubungi admin untuk info stok"],
-[26,"Kiwi","Rp 83.000","Ready",""],
-[27,"Kurma","Rp 41.000","Ready",""],
-[28,"Pisang Ijo","Rp 1.500","PO","PO 2 hari sebelum drop"],
-[29,"Pisang Ambon","Rp 2.000","PO","PO 2 hari sebelum drop"],
-[30,"Pisang Cavendish","Rp 2.000","PO","PO 2 hari sebelum drop"],
-[31,"Mangga Madu","-","Kosong","Hubungi admin untuk info stok"],
-[32,"Mangga Cengkir","-","Kosong","Hubungi admin untuk info stok"],
-[33,"Blueberry","Rp 36.000","Ready",""],
-[34,"Lecy","-","Kosong","Hubungi admin untuk info stok"]
-];
-const tbody=document.getElementById('tableBody');
-function renderTable(){
- const k=document.getElementById('searchInput').value.toLowerCase();
- const f=document.getElementById('statusFilter').value;
- tbody.innerHTML='';
- data.forEach(item=>{
-  if(item[1].toLowerCase().includes(k) && (f===''||item[3]===f)){
-   let badge=item[3]==='Ready'?'<span class="status ready">READY</span>':item[3]==='PO'?'<span class="status po">PO</span>':'<span class="status empty">KOSONG</span>';
-   let pesan=`Halo Nanda Buah, saya ingin memesan ${item[1]}`;
-   tbody.innerHTML+=`<tr><td>${item[0]}</td><td><div class="buah-nama">${item[1]}</div></td><td><div class="harga">${item[2]}</div></td><td>${badge}</td><td>${item[4]}</td><td><a class="wa-btn" target="_blank" href="https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}">Pesan</a></td></tr>`;
-  }
- });
+
+const CSV_URL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vRC4EKirTdzX722_V1Zv8NURXqZgGkYSjP8JoWdFm3ROSV2UhNi4Pqj7x6MLqHr6u2N2Ix-qaFd-UB-/pub?output=csv";
+
+const nomorWA = "6281237639059";
+
+let dataProduk = [];
+
+function formatHarga(harga){
+
+if(!harga) return "-";
+
+return "Rp " +
+Number(harga)
+.toLocaleString("id-ID");
+
 }
-document.getElementById('searchInput').addEventListener('keyup',renderTable);
-document.getElementById('statusFilter').addEventListener('change',renderTable);
-renderTable();
+
+function render(){
+
+const keyword =
+document.getElementById("search")
+.value
+.toLowerCase();
+
+const filter =
+document.getElementById("filter")
+.value;
+
+const container =
+document.getElementById("produk");
+
+container.innerHTML = "";
+
+const hasil =
+dataProduk.filter(item => {
+
+const cocokNama =
+item.nama
+.toLowerCase()
+.includes(keyword);
+
+const cocokStatus =
+filter === "" ||
+item.status === filter;
+
+return cocokNama && cocokStatus;
+
+});
+
+hasil.forEach(item=>{
+
+let badgeClass = "";
+
+if(item.status==="Ready")
+badgeClass="ready";
+
+if(item.status==="PO")
+badgeClass="po";
+
+if(item.status==="Kosong")
+badgeClass="kosong";
+
+const pesan =
+`Halo Nanda Buah, saya ingin memesan ${item.nama}`;
+
+container.innerHTML += `
+<div class="card">
+
+<div class="no">
+No ${item.no}
+</div>
+
+<div class="nama">
+${item.nama}
+</div>
+
+<div class="harga">
+${formatHarga(item.harga)}
+</div>
+
+<div class="status ${badgeClass}">
+${item.status}
+</div>
+
+<div class="keterangan">
+${item.keterangan || "-"}
+</div>
+
+<a
+class="btn"
+target="_blank"
+href="https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}">
+Pesan WhatsApp
+</a>
+
+</div>
+`;
+
+});
+
+}
+
+fetch(CSV_URL)
+.then(res => res.text())
+.then(csv => {
+
+const rows =
+csv.trim().split("\n");
+
+dataProduk =
+rows.slice(1).map(row=>{
+
+const cols =
+row.split(",");
+
+return{
+
+no:cols[0],
+nama:cols[1],
+harga:cols[2],
+status:cols[3],
+keterangan:cols[4]
+
+};
+
+});
+
+render();
+
+});
+
+document
+.getElementById("search")
+.addEventListener("keyup",render);
+
+document
+.getElementById("filter")
+.addEventListener("change",render);
+
 </script>
-</body></html>
+
+</body>
+</html>
